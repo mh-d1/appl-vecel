@@ -1,0 +1,1010 @@
+/* =========================
+   ROOT
+========================= */
+
+:root{
+  --bg-dark:#000;
+  --bg-light:#f5f5f7;
+
+  --text:#fff;
+  --text-gray:#8a8a8a;
+
+  --card:#111;
+
+  --border:
+  rgba(255,255,255,0.08);
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+
+  box-sizing:border-box;
+
+  font-family:
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+  overflow-y:scroll;
+}
+
+body{
+  overflow-x:hidden;
+
+  background:#000;
+  color:#fff;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#000;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#333;
+  border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#555;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+button{
+  cursor:pointer;
+}
+
+.container{
+  width:100%;
+}
+
+/* =========================
+   NOISE
+========================= */
+
+.noise{
+  position:fixed;
+  inset:0;
+
+  opacity:0.03;
+
+  pointer-events:none;
+
+  z-index:999;
+
+  background-image:
+  repeating-radial-gradient(
+    circle at 0 0,
+    transparent 0,
+    #fff 1px,
+    transparent 2px
+  );
+}
+
+/* =========================
+   ORBS
+========================= */
+
+.gradient-orb{
+  position:fixed;
+
+  width:500px;
+  height:500px;
+
+  border-radius:50%;
+
+  filter:blur(120px);
+
+  opacity:0.15;
+
+  z-index:-1;
+}
+
+.orb1{
+  background:#0044ff;
+
+  top:-100px;
+  left:-100px;
+}
+
+.orb2{
+  background:#ff9900;
+
+  bottom:-100px;
+  right:-100px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.nav{
+  position:fixed;
+
+  top:12px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  min-width:720px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:14px 28px;
+
+  background:
+  rgba(0,0,0,0.55);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:999px;
+
+  border:
+  1px solid var(--border);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.35);
+
+  z-index:9999;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-wrap{
+  display:flex;
+  align-items:center;
+}
+
+.logo-img{
+  width:40px;
+  height:40px;
+
+  object-fit:contain;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.links{
+  position:relative;
+
+  display:flex;
+  align-items:center;
+
+  gap:8px;
+}
+
+.links a{
+  position:relative;
+
+  z-index:2;
+
+  padding:12px 22px;
+
+  border-radius:999px;
+
+  text-decoration:none;
+
+  color:#d6d6d6;
+
+  font-size:13px;
+  font-weight:500;
+
+  transition:0.3s ease;
+}
+
+.links a:hover{
+  color:#fff;
+}
+
+/* =========================
+   MOVING BUBBLE
+========================= */
+
+.nav-bubble{
+  position:absolute;
+
+  top:50%;
+  left:0;
+
+  transform:translateY(-50%);
+
+  height:44px;
+
+  border-radius:999px;
+
+  background:
+  rgba(255,255,255,0.04);
+
+  border:
+  1px solid rgba(255,255,255,0.9);
+
+  backdrop-filter:blur(20px);
+
+  transition:
+  left 0.35s cubic-bezier(.22,1,.36,1),
+  width 0.35s cubic-bezier(.22,1,.36,1);
+
+  z-index:1;
+
+  box-shadow:
+  0 0 10px rgba(255,255,255,0.08),
+  inset 0 0 10px rgba(255,255,255,0.05);
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress{
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:0%;
+  height:3px;
+
+  background:#fff;
+
+  z-index:10000;
+}
+
+/* =========================
+   PANEL
+========================= */
+
+.panel{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:0 10%;
+
+  position:relative;
+
+  overflow:hidden;
+
+  opacity:0.6;
+
+  transform:scale(0.96);
+
+  transition:
+  transform 1s ease,
+  opacity 1s ease;
+
+  scroll-snap-align:start;
+}
+
+.panel.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  justify-content:center;
+  flex-direction:column;
+
+  text-align:center;
+}
+
+.hero-title{
+  font-size:95px;
+
+  font-weight:700;
+
+  letter-spacing:-4px;
+}
+
+.hero p{
+  margin-top:14px;
+
+  font-size:22px;
+
+  color:#b5b5b5;
+}
+
+.hero-bg{
+  position:absolute;
+
+  inset:0;
+
+  background:
+  radial-gradient(
+    circle at center,
+    #2a2a2a,
+    #000
+  );
+
+  z-index:-1;
+}
+
+/* =========================
+   DARK / LIGHT
+========================= */
+
+.dark{
+  background:#000;
+  color:#fff;
+}
+
+.light{
+  background:#f5f5f7;
+  color:#000;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.small{
+  font-size:13px;
+
+  color:#888;
+
+  text-transform:uppercase;
+
+  letter-spacing:2px;
+}
+
+.text{
+  width:45%;
+}
+
+.text h2{
+  margin-top:10px;
+
+  font-size:64px;
+
+  line-height:1;
+}
+
+.text p{
+  margin-top:20px;
+
+  color:#888;
+
+  line-height:1.7;
+
+  font-size:18px;
+
+  max-width:500px;
+}
+
+/* =========================
+   VISUAL
+========================= */
+
+.visual{
+  width:450px;
+  height:450px;
+
+  border-radius:50px;
+
+  transform:scale(0.92);
+
+  transition:
+  1.4s cubic-bezier(.2,.8,.2,1);
+
+  box-shadow:
+  0 50px 120px rgba(0,0,0,0.5);
+}
+
+.panel.active .visual{
+  transform:scale(1);
+}
+
+.v1{
+  background:
+  linear-gradient(
+    135deg,
+    #666,
+    #111
+  );
+}
+
+.v2{
+  background:
+  radial-gradient(
+    circle,
+    #bcbcbc,
+    #333
+  );
+}
+
+.v3{
+  background:
+  radial-gradient(
+    circle,
+    #ffcc66,
+    #111
+  );
+}
+
+.v4{
+  background:
+  linear-gradient(
+    135deg,
+    #fff,
+    #555
+  );
+}
+
+/* =========================
+   STORE
+========================= */
+
+.store-hero{
+  padding-top:160px;
+
+  text-align:center;
+}
+
+.store-hero h1{
+  font-size:90px;
+}
+
+.store-hero p{
+  margin-top:12px;
+
+  color:#888;
+}
+
+.store-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(280px,1fr));
+
+  gap:30px;
+
+  padding:80px;
+}
+
+.store-card{
+  background:#111;
+
+  border-radius:30px;
+
+  padding:30px;
+
+  transition:0.4s;
+}
+
+.store-card:hover{
+  transform:translateY(-10px);
+}
+
+.store-image{
+  height:250px;
+
+  border-radius:20px;
+
+  margin-bottom:20px;
+}
+
+/* =========================
+   PRODUCT SECTIONS
+========================= */
+
+.mac-section,
+.iphone-section{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:60px;
+
+  padding:120px 10%;
+}
+
+.mac-left,
+.mac-right,
+.iphone-left,
+.iphone-right{
+  width:45%;
+}
+
+.mac-left,
+.iphone-right{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.mac-right h1,
+.iphone-left h1{
+  font-size:72px;
+
+  line-height:1;
+
+  letter-spacing:-3px;
+
+  margin-top:12px;
+}
+
+.mac-right p,
+.iphone-left p{
+  margin-top:20px;
+
+  color:#888;
+
+  line-height:1.7;
+
+  font-size:18px;
+
+  max-width:500px;
+}
+
+.mac-image,
+.iphone-image{
+  width:100%;
+
+  max-width:420px;
+
+  object-fit:contain;
+
+  filter:
+  drop-shadow(
+    0 40px 80px rgba(0,0,0,0.45)
+  );
+}
+
+/* =========================
+   WATCH
+========================= */
+
+.watch-section{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:120px 10%;
+}
+
+.watch-center{
+  text-align:center;
+
+  max-width:900px;
+}
+
+.watch-center h1{
+  font-size:72px;
+
+  line-height:1;
+
+  letter-spacing:-3px;
+
+  margin-top:12px;
+}
+
+.watch-center p{
+  margin-top:20px;
+
+  color:#888;
+
+  font-size:18px;
+
+  line-height:1.7;
+}
+
+.watch-image{
+  width:100%;
+
+  max-width:380px;
+
+  margin-top:50px;
+
+  filter:
+  drop-shadow(
+    0 40px 80px rgba(0,0,0,0.45)
+  );
+}
+
+/* =========================
+   AIRPODS
+========================= */
+
+.airpods-section{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:120px 10%;
+}
+
+.airpods-content{
+  text-align:center;
+
+  max-width:900px;
+}
+
+.airpods-content h1{
+  font-size:72px;
+
+  line-height:1;
+
+  letter-spacing:-3px;
+
+  margin-top:12px;
+}
+
+.airpods-content p{
+  margin-top:20px;
+
+  color:#888;
+
+  font-size:18px;
+
+  line-height:1.7;
+}
+
+.airpods-image{
+  width:100%;
+
+  max-width:450px;
+
+  margin-top:50px;
+
+  filter:
+  drop-shadow(
+    0 40px 80px rgba(0,0,0,0.45)
+  );
+}
+
+/* =========================
+   SUPPORT
+========================= */
+
+.support-section{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:120px 10%;
+}
+
+.support-content{
+  width:100%;
+  max-width:1200px;
+
+  text-align:center;
+}
+
+.support-content h1{
+  font-size:72px;
+
+  line-height:1;
+
+  letter-spacing:-3px;
+
+  margin-top:12px;
+}
+
+.support-content p{
+  margin-top:20px;
+
+  color:#888;
+
+  font-size:18px;
+}
+
+.support-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(240px,1fr));
+
+  gap:24px;
+
+  margin-top:60px;
+}
+
+.support-card{
+  background:#111;
+
+  border-radius:30px;
+
+  padding:50px 30px;
+
+  transition:0.4s;
+
+  border:
+  1px solid rgba(255,255,255,0.05);
+}
+
+.support-card:hover{
+  transform:translateY(-8px);
+
+  background:#171717;
+}
+
+.support-card h2{
+  font-size:32px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+  padding:60px 20px;
+
+  background:#111;
+
+  text-align:center;
+
+  color:#777;
+}
+
+/* =========================
+   all devices layout
+========================= */
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:1100px){
+
+  .nav{
+    min-width:auto;
+
+    width:95%;
+  }
+
+  .panel,
+  .mac-section,
+  .iphone-section{
+    padding:
+    120px 6%;
+  }
+
+  .hero-title{
+    font-size:72px;
+  }
+
+  .text h2,
+  .mac-right h1,
+  .iphone-left h1,
+  .watch-center h1,
+  .airpods-content h1,
+  .support-content h1{
+    font-size:56px;
+  }
+
+  .visual{
+    width:360px;
+    height:360px;
+  }
+
+}
+
+/* =========================
+   MOBILE NAV
+========================= */
+
+@media(max-width:900px){
+
+  .nav{
+    width:94%;
+
+    min-width:auto;
+
+    padding:12px 18px;
+  }
+
+  .logo-img{
+    width:34px;
+    height:34px;
+  }
+
+  .links{
+    gap:2px;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+  }
+
+  .links::-webkit-scrollbar{
+    display:none;
+  }
+
+  .links a{
+    padding:10px 16px;
+
+    font-size:12px;
+
+    white-space:nowrap;
+  }
+
+  .nav-bubble{
+    height:38px;
+  }
+
+}
+
+/* =========================
+   MOBILE LAYOUT
+========================= */
+
+@media(max-width:768px){
+
+  .panel,
+  .mac-section,
+  .iphone-section{
+    flex-direction:column;
+
+    justify-content:center;
+
+    text-align:center;
+
+    gap:60px;
+
+    padding:
+    140px 28px
+    80px;
+  }
+
+  .text,
+  .mac-left,
+  .mac-right,
+  .iphone-left,
+  .iphone-right{
+    width:100%;
+  }
+
+  .hero-title{
+    font-size:56px;
+
+    letter-spacing:-2px;
+  }
+
+  .hero p{
+    font-size:18px;
+  }
+
+  .text h2,
+  .mac-right h1,
+  .iphone-left h1,
+  .watch-center h1,
+  .airpods-content h1,
+  .support-content h1{
+    font-size:42px;
+
+    letter-spacing:-2px;
+  }
+
+  .text p,
+  .mac-right p,
+  .iphone-left p,
+  .watch-center p,
+  .airpods-content p,
+  .support-content p{
+    font-size:16px;
+  }
+
+  .visual{
+    width:280px;
+    height:280px;
+
+    border-radius:30px;
+  }
+
+  .mac-image,
+  .iphone-image,
+  .watch-image,
+  .airpods-image{
+    max-width:280px;
+  }
+
+  .store-grid{
+    padding:40px 24px;
+
+    grid-template-columns:1fr;
+  }
+
+  .support-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:480px){
+
+  .nav{
+    top:8px;
+
+    border-radius:24px;
+  }
+
+  .hero-title{
+    font-size:44px;
+  }
+
+  .text h2,
+  .mac-right h1,
+  .iphone-left h1,
+  .watch-center h1,
+  .airpods-content h1,
+  .support-content h1{
+    font-size:34px;
+  }
+
+  .visual{
+    width:220px;
+    height:220px;
+  }
+
+  .mac-image,
+  .iphone-image,
+  .watch-image,
+  .airpods-image{
+    max-width:220px;
+  }
+
+  .store-hero h1{
+    font-size:56px;
+  }
+
+  .support-card{
+    padding:36px 24px;
+  }
+
+  .support-card h2{
+    font-size:24px;
+  }
+
+  .footer{
+    font-size:13px;
+  }
+
+}
